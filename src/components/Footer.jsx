@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="bg-black py-8 text-center text-xs opacity-60 pb-[max(2rem,env(safe-area-inset-bottom))]">Mohammad Sajid &amp; Naziya Parveen · 2027</footer>}

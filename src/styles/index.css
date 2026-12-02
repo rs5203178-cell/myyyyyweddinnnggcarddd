@@ -1,0 +1,100 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{background:#04201a;-webkit-text-size-adjust:100%}html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:#f6efe0;font-family:Inter,system-ui,sans-serif;font-weight:300;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+img,video{max-width:100%}
+.sec{position:relative;padding:clamp(4.5rem,12vw,9rem) max(1.5rem,env(safe-area-inset-left));overflow:hidden}
+.h1{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1;letter-spacing:.02em}
+.gold{background:linear-gradient(100deg,#b8923f,#ecd9a4 45%,#c9a24f 70%,#ecd9a4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:clamp(.65rem,2.4vw,.8rem);letter-spacing:.42em;text-transform:uppercase;color:#d4b46a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;min-width:44px;padding:0 2rem;border:1px solid #d4b46a;color:#ecd9a4;letter-spacing:.25em;font-size:.72rem;text-transform:uppercase;transition:background .4s,color .4s;cursor:pointer;background:transparent}
+.btn:hover,.btn:active{background:#d4b46a;color:#04201a}
+.pattern{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4b46a' stroke-width='1'%3E%3Cpath d='M40 4l10 22 24 4-18 16 6 24-22-12-22 12 6-24L6 30l24-4z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3C/g%3E%3C/svg%3E")}
+.frame{border:1px solid rgba(212,180,106,.45);outline:1px solid rgba(212,180,106,.2);outline-offset:8px}
+.cd{font-variant-numeric:tabular-nums}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(#d4b46a,transparent)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}.fu{animation:fadeUp 1.4s .2s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- 3D layer ---- */
+.orn{width:clamp(110px,28vw,180px);height:clamp(110px,28vw,180px);margin:0 auto 2.5rem;perspective:800px}
+.orn-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:sway 9s ease-in-out infinite alternate;will-change:transform}
+.orn-in span{position:absolute;inset:16%;border:1.5px solid #d4b46a;box-shadow:0 0 16px rgba(212,180,106,.3),inset 0 0 12px rgba(212,180,106,.15);background:rgba(212,180,106,.03)}
+.orn-in i{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(#ecd9a4,#b8923f);box-shadow:0 0 30px rgba(236,217,164,.7);transform:translateZ(8px)}
+@keyframes sway{from{transform:rotateY(-38deg) rotateX(14deg)}to{transform:rotateY(38deg) rotateX(-10deg)}}
+.gold3d{filter:drop-shadow(0 1px 0 #8a6a25) drop-shadow(0 2px 0 #6e5220) drop-shadow(0 10px 16px rgba(0,0,0,.65))}
+@media (max-width:767px){.gold3d{filter:drop-shadow(0 2px 0 #6e5220) drop-shadow(0 6px 10px rgba(0,0,0,.6))}}
+.mote{position:absolute;bottom:-10px;border-radius:50%;background:#ecd9a4;box-shadow:0 0 8px #d4b46a;opacity:0;animation:rise linear infinite;will-change:transform,opacity}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.8}100%{transform:translate3d(20px,-90vh,0);opacity:0}}
+.btn{background:linear-gradient(180deg,rgba(212,180,106,.14),rgba(212,180,106,.02));box-shadow:0 8px 24px -10px rgba(212,180,106,.5),inset 0 1px 0 rgba(236,217,164,.35)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px -10px rgba(212,180,106,.7)}
+
+/* music player */
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:.6rem;flex-direction:row-reverse}
+.music-btn{width:52px;height:52px;border-radius:50%;border:1px solid #ecd9a4;background:radial-gradient(#ecd9a4,#b8923f);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 22px rgba(212,180,106,.5)}
+.music-btn i{display:flex;gap:3px;align-items:flex-end;height:18px}.music-btn b{width:3px;height:6px;background:#04201a}
+.music[data-playing=true] .music-btn b{animation:eq .9s ease-in-out infinite alternate}.music-btn b:nth-child(2){animation-delay:.2s}.music-btn b:nth-child(3){animation-delay:.45s}.music-btn b:nth-child(4){animation-delay:.1s}
+@keyframes eq{to{height:18px}}
+.music-info{min-width:44px;min-height:44px;color:#ecd9a4;font-size:1.2rem;background:rgba(4,32,26,.8);border:1px solid rgba(212,180,106,.5);border-radius:50%;cursor:pointer}
+.music-panel{display:flex;align-items:center;gap:.7rem;background:rgba(4,24,18,.95);border:1px solid rgba(212,180,106,.5);padding:.6rem .9rem;color:#f6efdf;font-size:.75rem}
+.music-panel strong{display:block;color:#ecd9a4;font-size:.95rem;font-weight:500}.music-panel span,.music-panel em{display:block;opacity:.75;font-style:normal}
+.music-sm{min-width:44px;min-height:44px;display:grid;place-items:center;color:#ecd9a4;border:1px solid rgba(212,180,106,.5);cursor:pointer}
+.music-panel input{width:80px;min-height:44px;accent-color:#d4b46a}
+@media(max-width:480px){.music-panel{max-width:calc(100vw - 96px);flex-wrap:wrap}}
+footer{padding-bottom:5.5rem}
+@media(prefers-reduced-motion:reduce){.music-btn b{animation:none!important}}
+
+/* ---- mobile performance & responsiveness ---- */
+.sec{contain:paint}
+html{max-width:100%;overflow-x:hidden}body{max-width:100%;overflow-x:clip}
+@media (max-width:767px){
+  .orn-in{animation-duration:16s}
+  .orn-in span{box-shadow:none;background:none}
+  .orn-in i{box-shadow:0 0 10px rgba(236,217,164,.6)}
+  .mote{box-shadow:none}
+  .pattern{opacity:.05}
+}
+@media (hover:none){.btn:hover{transform:none;box-shadow:0 8px 24px -10px rgba(212,180,106,.5)}}
+
+/* compact music player */
+.music{gap:.4rem}
+.music-btn{width:44px;height:44px;box-shadow:0 0 14px rgba(212,180,106,.4)}
+.music-btn i{height:14px;gap:2px}.music-btn b{width:2px;height:4px}
+@keyframes eq{to{height:14px}}
+.music-panel{gap:.3rem;padding:.15rem .3rem .15rem .7rem;font-size:.65rem;line-height:1.25}
+.music-panel strong{font-size:.78rem}
+.music-sm{min-width:44px;min-height:44px;border:0}
+.music-panel input{width:56px}
+.music-info{min-width:44px;min-height:44px;font-size:1rem}
+@media(max-width:480px){.music-panel{flex-wrap:nowrap;max-width:calc(100vw - 80px)}.music-panel input{width:44px}}
+
+/* single music symbol button */
+.music-btn{color:#04201a}
+.music[data-playing=true] .music-btn{animation:musicpulse 1.6s ease-in-out infinite}
+@keyframes musicpulse{0%,100%{box-shadow:0 0 14px rgba(212,180,106,.4)}50%{box-shadow:0 0 26px rgba(212,180,106,.9)}}
+@media(prefers-reduced-motion:reduce){.music[data-playing=true] .music-btn{animation:none}}
+
+/* ---- Nana Ji particle portrait ---- */
+.nana-portrait{width:min(88vw,420px);margin:0 auto}
+.nana-portrait canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+
+/* ---- foil headings ---- */
+.foil{background:linear-gradient(100deg,#b8923f 0%,#d9bd72 18%,#fff8e0 26%,#d9bd72 34%,#b8923f 52%,#ecd9a4 76%,#b8923f 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 9s ease-in-out infinite}
+@keyframes foil{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+/* ---- frosted glass card ---- */
+.glass{background:linear-gradient(145deg,rgba(236,217,164,.13),rgba(6,56,45,.38));-webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(236,217,164,.35),inset 0 0 40px rgba(236,217,164,.04),0 40px 80px -25px rgba(0,0,0,.8)}
+@media(min-width:768px){.glass{-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}}
+/* ---- lanterns ---- */
+.lantern{position:absolute;bottom:-70px;opacity:0;animation:lift linear infinite;will-change:transform,opacity}
+.lantern i{display:block;position:relative;width:var(--w);height:calc(var(--w)*1.3);border-radius:36% 36% 28% 28%/28% 28% 40% 40%;background:radial-gradient(ellipse at 50% 72%,#fff3c4,#e7b64f 55%,#a8742a);box-shadow:inset 0 -5px 8px rgba(120,60,10,.35)}
+.lantern i::before{content:'';position:absolute;top:-3px;left:22%;right:22%;height:4px;border-radius:2px;background:#7a5d22}
+.lantern i::after{content:'';position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,90,.45),transparent);animation:flick 2.6s ease-in-out infinite alternate}
+@keyframes flick{from{opacity:.55}to{opacity:1}}
+@keyframes lift{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}85%{opacity:.8}100%{transform:translate3d(var(--dx),-115vh,0);opacity:0}}
+
+/* ---- gold cursor / touch sparkles ---- */
+.gc-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:79}
+.gc-dot,.gc-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:80;opacity:0;transition:opacity .3s}
+.gc-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff6dc;box-shadow:0 0 10px 2px rgba(236,217,164,.75)}
+.gc-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid rgba(236,217,164,.75);background:radial-gradient(closest-side,rgba(236,217,164,.08),transparent)}
+@media(hover:none),(pointer:coarse){.gc-dot,.gc-ring{display:none}}
+html.gc,html.gc *{cursor:none!important}
+html.gc input,html.gc textarea,html.gc select{cursor:text!important}
